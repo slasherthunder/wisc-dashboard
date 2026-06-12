@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wisc Dashboard is a free personal academic dashboard for UW–Madison students. Track to-dos, assignments, GPA, projects, and calendar events in one place." />
+  <meta name="application-name" content="Wisc Dashboard" />
+  <title>Wisc Dashboard</title>
+  <meta property="og:site_name" content="Wisc Dashboard" />
+  <meta property="og:title" content="Wisc Dashboard" />
+  <meta property="og:description" content="A free personal academic dashboard for UW–Madison students." />
+  <meta property="og:url" content="https://dashboard-3b11e.web.app/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://dashboard-3b11e.web.app/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wisc Dashboard",
+    "url": "https://dashboard-3b11e.web.app/",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Wisc Dashboard is a free personal academic dashboard for UW–Madison students to track assignments, GPA, projects, and calendar events.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --badger-red: #c5050c;
+      --deep-red: #9b0000;
+      --sidebar-bg: #1a0404;
+      --bg: #faf8f6;
+      --surface: #ffffff;
+      --text: #1a1008;
+      --text-dim: rgba(26, 16, 8, 0.65);
+      --border: rgba(26, 16, 8, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Lato", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .hero {
+      background: var(--sidebar-bg);
+      border-bottom: 3px solid var(--badger-red);
+      padding: 48px 24px 56px;
+      text-align: center;
+    }
+    .hero__logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--badger-red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0 auto 20px;
+    }
+    .hero__title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2.25rem, 7vw, 3.25rem);
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero__tagline {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+    }
+    .hero__sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+    .hero__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero__cta {
+      display: inline-block;
+      background: var(--badger-red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 8px;
+      transition: background .15s;
+    }
+    .hero__cta:hover { background: var(--deep-red); }
+    .hero__login {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      text-decoration: underline;
+      transition: color .15s;
+    }
+    .hero__login:hover { color: #fff; }
+    .hero__note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .topnav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 24px;
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(197, 5, 12, 0.3);
+    }
+    .topnav a {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .topnav a:hover { color: #fff; }
+    .privacy-callout {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .privacy-callout a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .content a { color: var(--badger-red); }
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .content h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .content p {
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .content ul {
+      margin: 0 0 14px 1.25rem;
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .content li { margin-bottom: 6px; }
+    .app-name-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--badger-red);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .features {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+    }
+    .features__title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      border-top: 3px solid var(--badger-red);
+    }
+    .feature-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .site-footer a {
+      color: var(--badger-red);
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Site links">
+    <a href="https://dashboard-3b11e.web.app/">Home</a>
+    <a href="https://dashboard-3b11e.web.app/privacy">Privacy Policy</a>
+    <a href="mailto:axolassist.business@gmail.com">Contact</a>
+  </nav>
+  <header class="hero">
+    <div class="hero__logo" aria-hidden="true">W</div>
+    <h1 class="hero__title">Wisc Dashboard</h1>
+    <p class="hero__tagline">Your academic life, organized</p>
+    <p class="hero__sub">
+      Wisc Dashboard is a free personal web application for UW–Madison students.
+      Track assignments, GPA, projects, and your calendar in one place — no login required to read this page.
+    </p>
+    <div class="hero__actions">
+      <a class="hero__cta" href="/app" rel="nofollow">Get Started</a>
+      <a class="hero__login" href="/app" rel="nofollow">Log In to Wisc Dashboard</a>
+    </div>
+    <p class="hero__note">
+      You are viewing the public home page for Wisc Dashboard. All information about the app is available here without signing in.
+    </p>
+    <p class="privacy-callout">
+      Read our <a href="https://dashboard-3b11e.web.app/privacy">Privacy Policy</a> to learn how we handle your data.
+    </p>
+  </header>
+
+  <main>
+    <section class="content" id="purpose">
+      <p class="app-name-banner"><strong>Application name:</strong> Wisc Dashboard</p>
+      <h2>Purpose of this application</h2>
+      <p>
+        Wisc Dashboard helps University of Wisconsin–Madison students organize their academic work.
+        The application combines a to-do list, assignment and assessment trackers, a GPA calculator,
+        a calendar with optional Google Calendar sync, and project boards into one free dashboard.
+      </p>
+      <p>
+        Students use Wisc Dashboard to plan their semester, track deadlines, monitor grades, and keep
+        coursework organized. Wisc Dashboard is an independent tool and is not affiliated with
+        UW–Madison or the University of Wisconsin System.
+      </p>
+    </section>
+
+    <section class="content" id="google-data">
+      <h2>How Wisc Dashboard uses Google user data</h2>
+      <p>
+        Wisc Dashboard optionally connects to your Google account. We request access only when you
+        choose to sign in with Google or connect Google Calendar inside the app. We do not sell your data.
+      </p>
+      <ul>
+        <li>
+          <strong>Google Sign-In</strong> — Used to create your account and keep you signed in securely.
+          We receive your email address and basic profile information from Google.
+        </li>
+        <li>
+          <strong>Google Calendar (read-only)</strong> — If you connect Google Calendar, Wisc Dashboard
+          reads event titles, dates, and times from your primary calendar to display them alongside your
+          dashboard events. Access is read-only: we cannot create, edit, or delete your Google Calendar events.
+        </li>
+      </ul>
+      <p>
+        You can disconnect Google Calendar at any time from within the app. For full details, see our
+        <a href="https://dashboard-3b11e.web.app/privacy">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="content" id="about">
+      <h2>About Wisc Dashboard</h2>
+      <p>
+        Wisc Dashboard is free to use. After reading this page, you may create an account at
+        <a href="/app" rel="nofollow">/app</a> to save your personal data. No payment is required.
+      </p>
+      <ul>
+        <li>Prioritized to-do list with due dates</li>
+        <li>Assignment, assessment, and course trackers</li>
+        <li>Semester and cumulative GPA on the UW 4.0 scale</li>
+        <li>Unified calendar with optional read-only Google Calendar overlay</li>
+        <li>Project boards with nested tasks</li>
+      </ul>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 class="features__title" id="features-title">Features</h2>
+      <div class="features__grid">
+        <article class="feature-card">
+          <h3>To-Do List</h3>
+          <p>Prioritize tasks, set due dates, and stay on top of your week.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Assignment Tracker</h3>
+          <p>Track deadlines and status for every course assignment.</p>
+        </article>
+        <article class="feature-card">
+          <h3>GPA Calculator</h3>
+          <p>Log grades on the UW 4.0 scale with semester and cumulative GPA.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Calendar</h3>
+          <p>See assignments, assessments, and custom events on one calendar.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Projects</h3>
+          <p>Manage long-term work with project boards and nested to-dos.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Google Calendar Sync</h3>
+          <p>Optionally overlay your real Google Calendar events read-only.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wisc Dashboard · Not affiliated with the University of Wisconsin–Madison · Built for Badgers 🦡
+    · <a href="https://dashboard-3b11e.web.app/privacy">Privacy Policy</a>
+    · <a href="mailto:axolassist.business@gmail.com">Contact</a>
+  </footer>
+</body>
+</html>

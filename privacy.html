@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for Wisc Dashboard — an unofficial UW–Madison student dashboard." />
+  <title>Privacy Policy — Wisc Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --badger-red: #c5050c;
+      --text: #1a1008;
+      --text-dim: rgba(26, 16, 8, 0.65);
+      --bg: #faf8f6;
+      --surface: #ffffff;
+      --border: rgba(26, 16, 8, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Lato", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .privacy-header {
+      background: #1a0404;
+      border-bottom: 3px solid var(--badger-red);
+      padding: 20px 24px;
+    }
+    .privacy-header__inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .privacy-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .privacy-brand__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--badger-red);
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .privacy-brand__name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .privacy-back {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .privacy-back:hover { color: #fff; }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .privacy-updated {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+    }
+    .privacy-notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--badger-red);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 32px 0 12px;
+      color: var(--text);
+    }
+    p, li { color: var(--text-dim); margin-bottom: 12px; }
+    ul { padding-left: 1.4rem; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--badger-red); }
+    a:hover { text-decoration: none; }
+    strong { color: var(--text); font-weight: 700; }
+    .privacy-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="privacy-header">
+    <div class="privacy-header__inner">
+      <a class="privacy-brand" href="/">
+        <span class="privacy-brand__logo">W</span>
+        <span class="privacy-brand__name">Wisc Dashboard</span>
+      </a>
+      <a class="privacy-back" href="/app">← Back to app</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="privacy-updated">Last updated: June 9, 2026</p>
+
+    <p class="privacy-notice">
+      <strong>Wisc Dashboard is not affiliated with, endorsed by, or connected to the University of Wisconsin–Madison or the University of Wisconsin System.</strong>
+      This is an independent personal productivity tool for students.
+    </p>
+
+    <p>
+      This Privacy Policy describes how Wisc Dashboard (“we,” “us,” or “the app”) at
+      <a href="https://dashboard-3b11e.web.app">dashboard-3b11e.web.app</a>
+      collects, uses, and protects your information when you create an account and use the service.
+    </p>
+
+    <h2>1. Information we collect</h2>
+    <p>We collect only what is needed to run the app:</p>
+    <ul>
+      <li><strong>Account information</strong> — When you sign up, we store your email address and display name through Firebase Authentication. Passwords are hashed and managed by Firebase; we never see or store your plain-text password.</li>
+      <li><strong>Google sign-in</strong> — If you choose “Continue with Google,” Firebase receives your Google account identifier and email. We do not receive your Google password.</li>
+      <li><strong>Dashboard data you enter</strong> — Content you create is stored in Google Cloud Firestore under your private account, including to-do items, assignments, assessments, courses, GPA entries, calendar events, projects, quick links, cover image preferences, and home city clock settings.</li>
+      <li><strong>Google Calendar connection (optional)</strong> — If you connect Google Calendar, we store a Google OAuth access token in your Firestore settings so the connection persists between sessions. We request <strong>read-only</strong> access to your primary Google Calendar (<code>calendar.readonly</code> scope).</li>
+    </ul>
+    <p>We do not use advertising trackers, analytics cookies, or third-party marketing pixels.</p>
+
+    <h2>2. How we use your information</h2>
+    <p>We use your data solely to provide the dashboard experience:</p>
+    <ul>
+      <li>Authenticate you and keep your session secure</li>
+      <li>Save and sync your todos, academic trackers, projects, and custom calendar events across devices</li>
+      <li>Display local weather for your home city and Madison (via Open-Meteo; coordinates only, no account required)</li>
+      <li>Overlay your Google Calendar events on the in-app calendar when you have connected Google Calendar</li>
+    </ul>
+    <p><strong>We do not sell, rent, or trade your personal information to anyone.</strong></p>
+
+    <h2>3. Google Calendar access</h2>
+    <p>Google Calendar integration is optional and read-only. When enabled:</p>
+    <ul>
+      <li>We fetch event titles, dates, and times from your primary Google Calendar for the month you are viewing.</li>
+      <li>Events are displayed inside Wisc Dashboard alongside your own dashboard events. We cannot create, edit, or delete Google Calendar events through this app.</li>
+      <li>Your OAuth access token is stored in Firestore at <code>users/{your-id}/settings/googleCal</code>. Google access tokens expire periodically; you may be prompted to reconnect.</li>
+      <li>You can disconnect at any time from the Calendar page. Disconnecting deletes the stored token from Firestore and stops all Google Calendar API requests.</li>
+    </ul>
+    <p>
+      Google’s use of data from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+
+    <h2>4. Third-party services</h2>
+    <p>The app relies on these third-party services:</p>
+    <ul>
+      <li><strong>Firebase (Google)</strong> — Authentication, database (Firestore), and web hosting. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy</a>.</li>
+      <li><strong>Google Calendar API</strong> — Only when you connect Google Calendar, for read-only event retrieval.</li>
+      <li><strong>Open-Meteo</strong> — Free weather and geocoding APIs; we send city names or coordinates only, with no user account or API key. See <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo Terms</a>.</li>
+      <li><strong>Google Fonts</strong> — Typography is loaded from Google’s CDN when you visit the site.</li>
+    </ul>
+
+    <h2>5. Data storage and security</h2>
+    <p>
+      Your dashboard data is stored in Firestore under a path scoped to your user ID.
+      Firestore security rules restrict read and write access so only you can access your data while signed in.
+      Data is transmitted over HTTPS.
+    </p>
+    <p>
+      No sensitive credentials (other than the Google Calendar OAuth token described above) are stored in your browser’s localStorage.
+      A small number of one-time migration flags may be stored locally on your device.
+    </p>
+
+    <h2>6. Data retention and deletion</h2>
+    <ul>
+      <li>Your data remains in Firestore until you delete it or request account removal.</li>
+      <li>You can delete individual todos, events, projects, and other items directly in the app.</li>
+      <li>Disconnecting Google Calendar removes the stored OAuth token immediately.</li>
+      <li>Signing out ends your session on the current device but does not delete your stored data.</li>
+    </ul>
+    <p>To request deletion of your entire account and associated data, contact us using the email below.</p>
+
+    <h2>7. Children’s privacy</h2>
+    <p>
+      Wisc Dashboard is not directed at children under 13. We do not knowingly collect personal information from children under 13.
+      If you believe a child has provided us information, please contact us and we will delete it.
+    </p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. The “Last updated” date at the top will reflect the latest version.
+      Continued use of the app after changes constitutes acceptance of the updated policy.
+    </p>
+
+    <h2>9. Contact</h2>
+    <p>
+      For privacy questions, data deletion requests, or concerns about this policy, contact:
+      <a href="mailto:axolassist.business@gmail.com">axolassist.business@gmail.com</a>
+    </p>
+
+    <p class="privacy-footer">
+      Wisc Dashboard · Not affiliated with UW–Madison or the University of Wisconsin<br />
+      <a href="/app">Return to app</a> · <a href="/">Home</a>
+    </p>
+  </main>
+</body>
+</html>

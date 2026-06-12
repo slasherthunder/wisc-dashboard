@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="origin" />
+  <meta name="description" content="Wisc Dashboard — sign in to your personal academic dashboard." />
+  <title>Wisc Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <a class="auth-back" href="/">← Home</a>
+      <div class="auth-brand">
+        <span class="auth-logo">W</span>
+        <span class="auth-title">Wisc Dashboard</span>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" id="authTabLogin" data-panel="login">Log In</button>
+        <button type="button" class="auth-tab" id="authTabSignup" data-panel="signup">Sign Up</button>
+      </div>
+      <div class="auth-panel" id="authPanelLogin">
+        <form class="auth-form" id="authLoginForm">
+          <input class="tracker__field auth-field" id="authLoginEmail" type="email" placeholder="Email" autocomplete="email" required />
+          <input class="tracker__field auth-field" id="authLoginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
+          <p class="auth-error" id="authLoginError" hidden></p>
+          <button type="submit" class="auth-submit">Log In</button>
+          <button type="button" class="auth-forgot" id="authForgotBtn">Forgot password?</button>
+          <p class="auth-message" id="authLoginMessage" hidden></p>
+        </form>
+      </div>
+      <div class="auth-panel" id="authPanelSignup" hidden>
+        <form class="auth-form" id="authSignupForm">
+          <input class="tracker__field auth-field" id="authSignupEmail" type="email" placeholder="Email" autocomplete="email" required />
+          <input class="tracker__field auth-field" id="authSignupPassword" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" required minlength="6" />
+          <p class="auth-error" id="authSignupError" hidden></p>
+          <button type="submit" class="auth-submit">Create Account</button>
+        </form>
+      </div>
+      <div class="auth-oauth">
+        <div class="auth-divider"><span>or</span></div>
+        <button type="button" class="auth-google" id="authGoogleBtn">
+          <svg class="auth-google__icon" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.56 2.95-2.23 5.45-4.38 7.15l7.06 5.48C42.99 37.49 46.98 31.65 46.98 24.55z"/>
+            <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19A23.99 23.99 0 000 24c0 3.77.9 7.34 2.55 10.53l7.98-5.94z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.06-5.48c-1.97 1.32-4.49 2.1-8.83 2.1-6.26 0-11.57-4.22-13.47-9.91l-7.98 5.94C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="authGoogleBtnLabel">Continue with Google</span>
+        </button>
+        <p class="auth-oauth-note">Includes Google Calendar sync</p>
+        <p class="auth-error" id="authGoogleError" hidden></p>
+      </div>
+      <p class="auth-disclaimer">Not affiliated with UW–Madison or the University of Wisconsin.</p>
+      <p class="auth-legal"><a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+    </div>
+  </div>
+
+  <div class="app" id="appRoot" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">W</span>
+        <span class="sidebar__name">Wisc Dashboard</span>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#" class="nav-item is-active" data-page="main">
+          <span class="nav-item__icon">▦</span>
+          <span class="nav-item__label">Main</span>
+        </a>
+        <a href="#" class="nav-item" data-page="calendar">
+          <span class="nav-item__icon">◫</span>
+          <span class="nav-item__label">Calendar</span>
+        </a>
+        <a href="#" class="nav-item" data-page="projects">
+          <span class="nav-item__icon">◈</span>
+          <span class="nav-item__label">Projects</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__clocks">
+        <div class="sidebar__clock-item">
+          <div class="clock__label-row">
+            <div class="clock__label" id="clockLabelHome">Home</div>
+            <button type="button" class="clock__edit-btn" id="clockEditHome" aria-label="Change city" title="Change city">✎</button>
+          </div>
+          <div class="clock__time" id="clockTimeSD"></div>
+          <div class="clock__ampm" id="clockAmpmSD"></div>
+          <div class="clock__date" id="clockDateSD"></div>
+          <div class="clock__weather" id="weatherSD">—</div>
+          <div class="clock__edit-form" id="clockEditForm" hidden>
+            <input class="clock__city-input" id="clockCityInput" type="text" placeholder="City name (e.g. Austin)" autocomplete="off" />
+            <p class="clock__city-error" id="clockCityError" hidden></p>
+            <button type="button" class="clock__city-save" id="clockCitySave">Save</button>
+            <button type="button" class="clock__city-cancel" id="clockCityCancel">Cancel</button>
+          </div>
+        </div>
+        <div class="sidebar__clock-divider"></div>
+        <div class="sidebar__clock-item">
+          <div class="clock__label">Madison</div>
+          <div class="clock__time" id="clockTimeMSN"></div>
+          <div class="clock__ampm" id="clockAmpmMSN"></div>
+          <div class="clock__date" id="clockDateMSN"></div>
+          <div class="clock__weather" id="weatherMSN">—</div>
+        </div>
+      </div>
+
+      <div class="bucky-tips" id="buckyTips">
+        <div class="bucky-tips__header">
+          <span class="bucky-tips__badge" aria-hidden="true">🦡</span>
+          <span class="bucky-tips__title">Bucky's Tips</span>
+          <button type="button" class="bucky-tips__next" id="buckyNext" aria-label="Next tip">↻</button>
+        </div>
+        <p class="bucky-tips__text" id="buckyText"></p>
+      </div>
+
+      <div class="uw-links">
+        <div class="uw-links__header">
+          <span class="uw-links__title">UW Quick Links</span>
+        </div>
+        <ul class="uw-links__list">
+          <li><a href="https://my.wisc.edu/" target="_blank" rel="noopener noreferrer">MyUW</a></li>
+          <li><a href="https://canvas.wisc.edu/" target="_blank" rel="noopener noreferrer">Canvas</a></li>
+          <li><a href="https://public.enroll.wisc.edu/search" target="_blank" rel="noopener noreferrer">Course Search</a></li>
+          <li><a href="https://bursar.wisc.edu/tuition-fees" target="_blank" rel="noopener noreferrer">Tuition &amp; Fees</a></li>
+          <li><a href="https://www.library.wisc.edu/" target="_blank" rel="noopener noreferrer">Libraries</a></li>
+          <li><a href="https://recwell.wisc.edu/" target="_blank" rel="noopener noreferrer">RecWell</a></li>
+          <li><a href="https://wiscard.wisc.edu/" target="_blank" rel="noopener noreferrer">Wiscard</a></li>
+        </ul>
+      </div>
+
+      <div class="quick-links">
+        <div class="quick-links__header">
+          <span class="quick-links__title">Quick Links</span>
+          <button class="quick-links__add" id="qlAdd">+</button>
+        </div>
+        <ul class="quick-links__list" id="qlList"></ul>
+        <form class="quick-links__form" id="qlForm" hidden>
+          <input class="ql-input" id="qlName" type="text" placeholder="Label" autocomplete="off" />
+          <input class="ql-input" id="qlUrl" type="url" placeholder="https://…" autocomplete="off" />
+          <div class="ql-form-actions">
+            <button type="submit" class="ql-btn ql-btn--save">Save</button>
+            <button type="button" class="ql-btn" id="qlCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="sidebar__footer">
+        <p class="sidebar__disclaimer">Not affiliated with UW–Madison or the University of Wisconsin.</p>
+        <div class="user">
+          <span class="user__avatar" id="userAvatar">A</span>
+          <div class="user__meta">
+            <span class="user__name" id="userName">Aaron</span>
+            <span class="user__role">Student</span>
+          </div>
+        </div>
+        <button type="button" class="auth-signout" id="authSignOut">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__menu" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title" id="pageTitle">Main</h1>
+        <div class="topbar__actions">
+          <div class="search-wrap" id="searchWrap">
+            <input class="search" id="searchInput" type="search" placeholder="Search" autocomplete="off" />
+            <div class="search-dropdown" id="searchDropdown" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <div class="page is-active" id="page-main">
+        <!-- Cover image -->
+        <section class="cover">
+          <img class="cover__img" src="/Madison%20Notion.png" alt="Bascom Hall at UW–Madison" />
+          <div class="cover__overlay">
+            <h2 class="cover__title" id="coverWelcome">Welcome back</h2>
+            <p class="cover__subtitle">Here's what's on your plate today.</p>
+          </div>
+          <label class="cover__change btn" for="coverInput">Change cover</label>
+          <input id="coverInput" type="file" accept="image/*" hidden />
+        </section>
+
+        <!-- Task manager -->
+        <section class="todo" id="todoApp">
+          <div class="todo__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tasks completed">
+            <div class="todo__progress-fill" id="todoProgress"></div>
+          </div>
+
+          <div class="todo__header">
+            <h2 class="todo__title">To-Do</h2>
+            <span class="todo__done-count" id="todoDoneCount">0 / 0 done</span>
+          </div>
+
+          <div class="todo__toolbar">
+            <div class="todo__filters" role="tablist" aria-label="Filter tasks">
+              <button type="button" class="todo__filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <span class="todo__filter-sep" aria-hidden="true">·</span>
+              <button type="button" class="todo__filter" data-filter="active" role="tab" aria-selected="false">Active</button>
+              <span class="todo__filter-sep" aria-hidden="true">·</span>
+              <button type="button" class="todo__filter" data-filter="done" role="tab" aria-selected="false">Done</button>
+              <span class="todo__filter-sep" aria-hidden="true">·</span>
+              <button type="button" class="todo__filter" data-filter="overdue" role="tab" aria-selected="false">Overdue</button>
+            </div>
+            <button type="button" class="todo__sort" id="todoSort" aria-label="Cycle sort mode">Sort ↕ · Priority</button>
+          </div>
+
+          <form class="todo__form" id="todoForm">
+            <div class="todo__input-wrap">
+              <input
+                class="todo__input"
+                id="todoInput"
+                type="text"
+                placeholder="Add a task"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="todo__form-controls">
+              <button type="button" class="todo__meta-priority" id="draftPriority" aria-label="Set priority">—</button>
+              <label class="todo__form-date" id="draftDateBtn" aria-label="Set due date">
+                <span class="todo__cal-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" stroke="currentColor" stroke-width="1"/><path d="M1 5h10M4 1v2M8 1v2" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+                <input type="date" id="draftDueDate" class="todo__date-input" />
+                <span class="todo__form-date-label" id="draftDateLabel"></span>
+              </label>
+            </div>
+          </form>
+
+          <div class="todo__list-wrap">
+            <ul class="todo__list" id="todoList" role="list"></ul>
+            <p class="todo__empty" id="todoEmpty" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 5V3M16 5V3M3 10h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Nothing here yet
+            </p>
+          </div>
+        </section>
+
+        <section class="tracker" id="coursesSection">
+          <div class="tracker__header">
+            <h2 class="tracker__title">Courses</h2>
+            <button class="tracker__add-btn" id="courseAdd">+ Add Course</button>
+          </div>
+
+          <div class="courses-grid" id="coursesGrid"></div>
+          <p class="tracker__empty" id="coursesEmpty" hidden>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><path d="M12 3L2 8l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 8v8M22 8v8M6 10.5V17a6 6 0 0012 0v-6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            No courses added
+          </p>
+
+          <div class="tracker__form" id="courseForm" hidden>
+            <input class="tracker__field" id="cf-name" type="text" placeholder="Course name (e.g. Intro to Biology)" />
+            <input class="tracker__field" id="cf-code" type="text" placeholder="Course code (e.g. BIOL 101)" />
+            <input class="tracker__field" id="cf-prof" type="text" placeholder="Professor" />
+            <input class="tracker__field" id="cf-room" type="text" placeholder="Room / location" />
+            <div class="tracker__form-actions">
+              <button type="button" class="tracker__save" id="cf-save">Save</button>
+              <button type="button" class="tracker__cancel" id="cf-cancel">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tracker" id="gpaTracker">
+          <div class="tracker__header">
+            <h2 class="tracker__title">GPA Tracker</h2>
+            <button class="tracker__add-btn" id="gpaAdd">+ Add Grade</button>
+          </div>
+          <div class="gpa-summary">
+            <div class="gpa-card">
+              <span class="gpa-card__label">Semester GPA</span>
+              <span class="gpa-card__value" id="gpaSemesterVal">—</span>
+              <span class="gpa-card__meta" id="gpaSemesterMeta">—</span>
+            </div>
+            <div class="gpa-card gpa-card--cumulative">
+              <span class="gpa-card__label">Cumulative GPA</span>
+              <span class="gpa-card__value" id="gpaCumulativeVal">—</span>
+              <span class="gpa-card__meta" id="gpaCumulativeMeta">0 credits</span>
+            </div>
+          </div>
+          <div class="gpa-toolbar">
+            <label class="gpa-toolbar__label" for="gpaSemesterSelect">Semester</label>
+            <select class="gpa-toolbar__select" id="gpaSemesterSelect"></select>
+          </div>
+          <div class="tracker__table-wrap">
+            <table class="tracker__table">
+              <thead><tr>
+                <th>Course</th><th>Credits</th><th>Grade</th><th>Semester</th><th>Points</th><th></th>
+              </tr></thead>
+              <tbody id="gpaBody"></tbody>
+            </table>
+            <p class="tracker__empty" id="gpaEmpty" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              No grades entered yet
+            </p>
+          </div>
+          <div class="tracker__form" id="gpaForm" hidden>
+            <input class="tracker__field" id="gf-course" type="text" placeholder="Course name" list="gpa-course-options" />
+            <datalist id="gpa-course-options"></datalist>
+            <input class="tracker__field" id="gf-credits" type="number" min="0.5" max="12" step="0.5" placeholder="Credits" />
+            <select class="tracker__field" id="gf-grade">
+              <option value="A">A (4.0)</option>
+              <option value="AB">AB (3.5)</option>
+              <option value="B">B (3.0)</option>
+              <option value="BC">BC (2.5)</option>
+              <option value="C">C (2.0)</option>
+              <option value="D">D (1.0)</option>
+              <option value="F">F (0.0)</option>
+            </select>
+            <input class="tracker__field" id="gf-semester" type="text" placeholder="e.g. Fall 2025" />
+            <div class="tracker__form-actions">
+              <button type="button" class="tracker__save" id="gf-save">Save</button>
+              <button type="button" class="tracker__cancel" id="gf-cancel">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tracker" id="assignmentTracker">
+          <div class="tracker__header">
+            <h2 class="tracker__title">Assignments</h2>
+            <button class="tracker__add-btn" id="assignAdd">+ Add Assignment</button>
+          </div>
+          <div class="tracker__views">
+            <button class="tracker__view is-active" data-view="todo">To-do</button>
+            <button class="tracker__view" data-view="duesoon">Due Soon</button>
+            <button class="tracker__view" data-view="all">All</button>
+            <button class="tracker__view" data-view="done">Done</button>
+          </div>
+          <div class="tracker__table-wrap">
+            <table class="tracker__table">
+              <thead><tr>
+                <th>Assignment Name</th><th>Deadline</th><th>Days Left</th>
+                <th>Course</th><th>Status</th><th>Link</th><th></th>
+              </tr></thead>
+              <tbody id="assignBody"></tbody>
+            </table>
+            <p class="tracker__empty" id="assignEmpty" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 4V2M16 4V2M3 9h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 13h4M8 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              No assignments
+            </p>
+          </div>
+          <div class="tracker__form" id="assignForm" hidden>
+            <input class="tracker__field" id="af-name" type="text" placeholder="Assignment name" />
+            <input class="tracker__field" id="af-date" type="date" />
+            <input class="tracker__field" id="af-course" type="text" placeholder="Course" />
+            <select class="tracker__field" id="af-status">
+              <option value="not-started">Not started</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+            <input class="tracker__field" id="af-link" type="url" placeholder="https://…" />
+            <div class="tracker__form-actions">
+              <button type="button" class="tracker__save" id="af-save">Save</button>
+              <button type="button" class="tracker__cancel" id="af-cancel">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tracker" id="assessmentTracker">
+          <div class="tracker__header">
+            <h2 class="tracker__title">Assessments</h2>
+            <button class="tracker__add-btn" id="assessAdd">+ Add Assessment</button>
+          </div>
+          <div class="tracker__views">
+            <button class="tracker__view is-active" data-view="upcoming">Upcoming</button>
+            <button class="tracker__view" data-view="all">All</button>
+            <button class="tracker__view" data-view="done">Done</button>
+          </div>
+          <div class="tracker__table-wrap">
+            <table class="tracker__table">
+              <thead><tr>
+                <th>Topic</th><th>Type</th><th>Date</th><th>Studying</th>
+                <th>Notes</th><th>Proficiency</th><th></th>
+              </tr></thead>
+              <tbody id="assessBody"></tbody>
+            </table>
+            <p class="tracker__empty" id="assessEmpty" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              No assessments
+            </p>
+          </div>
+          <div class="tracker__form" id="assessForm" hidden>
+            <input class="tracker__field" id="asf-topic" type="text" placeholder="Topic" />
+            <select class="tracker__field" id="asf-type">
+              <option>Test</option><option>Quiz</option><option>Exam</option>
+              <option>Project</option><option>Lab</option>
+            </select>
+            <input class="tracker__field" id="asf-date" type="date" />
+            <select class="tracker__field" id="asf-studying">
+              <option>Not started</option><option>In progress</option><option>Done</option>
+            </select>
+            <input class="tracker__field" id="asf-notes" type="text" placeholder="Notes" />
+            <select class="tracker__field" id="asf-prof">
+              <option value="">—</option><option>Low</option><option>Medium</option><option>High</option>
+            </select>
+            <div class="tracker__form-actions">
+              <button type="button" class="tracker__save" id="asf-save">Save</button>
+              <button type="button" class="tracker__cancel" id="asf-cancel">Cancel</button>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <!-- Firebase Console → Authentication → Sign-in method: enable Google provider -->
+        <div class="page" id="page-calendar" hidden>
+          <div class="gcal-banner" id="gcalBanner" hidden>
+            <span class="gcal-banner__text">📅 Connect Google Calendar to see your real events here</span>
+            <button type="button" class="gcal-banner__btn" id="gcalConnectBtn">Connect Google Calendar</button>
+          </div>
+          <section class="calendar-card">
+            <div class="calendar__header">
+              <h2 class="calendar__title" id="calMonthYear">Calendar</h2>
+              <div class="calendar__header-right">
+                <div class="gcal-status" id="gcalStatus" hidden>
+                  <span class="gcal-status__dot"></span>
+                  <span class="gcal-status__label">Google Calendar</span>
+                  <button type="button" class="gcal-status__refresh" id="gcalRefresh" aria-label="Refresh Google Calendar" title="Refresh events">↻ Refresh</button>
+                  <button type="button" class="gcal-status__disconnect" id="gcalDisconnect">Disconnect</button>
+                </div>
+                <div class="calendar__nav">
+                  <button type="button" class="calendar__nav-btn" id="calPrev" aria-label="Previous month">←</button>
+                  <button type="button" class="calendar__nav-btn calendar__nav-btn--today" id="calToday">Today</button>
+                  <button type="button" class="calendar__nav-btn" id="calNext" aria-label="Next month">→</button>
+                </div>
+              </div>
+            </div>
+            <div class="calendar__weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+              <span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar__grid" id="calGrid" role="grid" aria-label="Month calendar"></div>
+            <div class="cal-legend" id="calLegend">
+              <span class="cal-legend-item"><span class="cal-dot" style="background:#c5050c"></span>Assignment / Class</span>
+              <span class="cal-legend-item"><span class="cal-dot" style="background:#a07000"></span>Assessment</span>
+              <span class="cal-legend-item"><span class="cal-dot" style="background:#7a3a9a"></span>To-Do</span>
+              <span class="cal-legend-item"><span class="cal-dot" style="background:#2a7ab8"></span>Personal</span>
+              <span class="cal-legend-item"><span class="cal-dot" style="background:#2a7a3a"></span>Work</span>
+            </div>
+            <div class="calendar__detail">
+              <h3 class="calendar__detail-title" id="calDetailTitle">Select a day</h3>
+              <ul class="calendar__event-list" id="calEventList"></ul>
+              <p class="calendar__detail-empty" id="calDetailEmpty" hidden>— nothing scheduled —</p>
+              <button type="button" class="cal-add-btn" id="calAddBtn">+ Add event</button>
+              <div class="cal-event-form" id="calEventForm" hidden>
+                <p class="cal-form-date-label" id="calFormDateLabel"></p>
+                <input class="tracker__field" id="cef-title" type="text" placeholder="Event title" />
+                <input class="tracker__field" id="cef-time" type="time" placeholder="Time (optional)" />
+                <select class="tracker__field" id="cef-cat">
+                  <option value="class">Class</option>
+                  <option value="personal">Personal</option>
+                  <option value="work">Work</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="tracker__form-actions">
+                  <button type="button" class="tracker__save" id="cef-save">Save</button>
+                  <button type="button" class="tracker__cancel" id="cef-cancel">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="page" id="page-projects" hidden>
+          <div class="projects-page">
+            <div class="projects-page__header">
+              <h2 class="projects-page__title">Projects</h2>
+              <button type="button" class="tracker__add-btn" id="projectAdd">+ New Project</button>
+            </div>
+            <div class="projects-page__tabs">
+              <button type="button" class="projects-tab is-active" data-tab="all">All</button>
+              <button type="button" class="projects-tab" data-tab="active">Active</button>
+              <button type="button" class="projects-tab" data-tab="completed">Completed</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
+            <p class="tracker__empty" id="projectsEmpty" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="opacity:.25; display:block; margin:0 auto 8px"><path d="M3 7h5l2 3h11v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.5"/></svg>
+              No projects yet
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="project-modal-overlay" id="projectModalOverlay" hidden>
+    <div class="project-modal" role="dialog" aria-labelledby="projectModalTitle">
+      <div class="project-modal__header">
+        <h3 class="project-modal__title" id="projectModalTitle">New Project</h3>
+        <button type="button" class="project-modal__close" id="projectModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="project-modal__body">
+        <div class="project-modal__emoji-row">
+          <button type="button" class="project-emoji-btn" id="projectEmojiBtn" aria-label="Choose emoji">📁</button>
+          <span class="project-modal__emoji-hint">Click to change icon</span>
+        </div>
+        <div class="project-emoji-picker" id="projectEmojiPicker" hidden></div>
+        <input class="tracker__field project-modal__field" id="pf-title" type="text" placeholder="Project title" />
+        <textarea class="tracker__field project-modal__field project-modal__textarea" id="pf-desc" placeholder="Description (optional)"></textarea>
+        <div class="project-modal__row">
+          <select class="tracker__field project-modal__field" id="pf-category">
+            <option value="academic">Academic</option>
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="other">Other</option>
+          </select>
+          <select class="tracker__field project-modal__field" id="pf-status">
+            <option value="planning">Planning</option>
+            <option value="active">Active</option>
+            <option value="on-hold">On hold</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <input class="tracker__field project-modal__field" id="pf-url" type="url" placeholder="Project link (optional)" />
+        <div class="project-modal__progress-row">
+          <span class="project-modal__progress-label">Progress</span>
+          <span class="project-modal__progress-val" id="pf-progressVal">0%</span>
+        </div>
+        <input class="project-modal__slider" id="pf-progress" type="range" min="0" max="100" value="0" />
+        <div class="project-todos">
+          <div class="project-todos__header">
+            <span class="project-todos__label">Project tasks</span>
+          </div>
+          <ul class="project-todos__list" id="projectTodosList"></ul>
+          <div class="project-todos__add">
+            <input class="tracker__field project-todos__input" id="pf-todoInput" type="text" placeholder="Add a task" autocomplete="off" />
+            <button type="button" class="project-todos__add-btn" id="pf-todoAdd" aria-label="Add task">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="project-modal__footer">
+        <button type="button" class="tracker__save" id="projectSave">Save</button>
+        <button type="button" class="tracker__cancel" id="projectCancel">Cancel</button>
+        <button type="button" class="project-delete-btn" id="projectDelete" hidden>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

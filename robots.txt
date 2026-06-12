@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /privacy
+Disallow: /app
+
+Sitemap: https://dashboard-3b11e.web.app/sitemap.xml
